@@ -103,6 +103,34 @@ package.json       # Dependencies
 
 ## Deployment
 
+### Vercel (Recommended)
+
+1. **Install Vercel CLI**
+   ```bash
+   npm install -g vercel
+   ```
+
+2. **Deploy from project directory**
+   ```bash
+   vercel
+   ```
+   - Follow the prompts to link your GitHub account
+   - Select your project folder
+   - Accept default settings
+
+3. **Set Environment Variables**
+   - Go to [Vercel Dashboard](https://vercel.com/dashboard)
+   - Select your project
+   - Go to Settings → Environment Variables
+   - Add:
+     - `GEMINI_API_KEY` = your API key
+     - `OFFICIAL_EMAIL` = your email
+     - `NODE_ENV` = production
+
+4. **Deploy**
+   - Vercel automatically deploys on `git push`
+   - Your API runs at: `https://your-project-name.vercel.app`
+
 ### Render / Railway
 
 1. Push to GitHub
@@ -110,7 +138,7 @@ package.json       # Dependencies
 3. Set environment variables:
    - `GEMINI_API_KEY` (from Google AI Studio)
    - `OFFICIAL_EMAIL` (your email)
-   - `PORT` (optional, default 3000)
+   - `NODE_ENV` = production
 
 ## Tech Stack
 
