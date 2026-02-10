@@ -1,0 +1,1131 @@
+{
+  "info": {
+    "name": "BajajFinserv BFHL API",
+    "description": "Complete test suite for BFHL API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check - Success",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has is_success field', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('is_success');",
+                  "});",
+                  "",
+                  "pm.test('is_success is true', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.is_success).to.equal(true);",
+                  "});",
+                  "",
+                  "pm.test('Response has official_email', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('official_email');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fibonacci",
+      "item": [
+        {
+          "name": "Fibonacci - Valid (n=5)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fibonacci\": 5}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is valid JSON', function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test('is_success is true', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.is_success).to.equal(true);",
+                  "});",
+                  "",
+                  "pm.test('Data is correct Fibonacci sequence', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.deep.equal([0, 1, 1, 2, 3]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fibonacci - Valid (n=0)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fibonacci\": 0}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Data is empty array', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.deep.equal([]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fibonacci - Valid (n=10)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fibonacci\": 10}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Data has 10 Fibonacci numbers', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data.length).to.equal(10);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fibonacci - Invalid (negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fibonacci\": -5}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('is_success is false', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.is_success).to.equal(false);",
+                  "});",
+                  "",
+                  "pm.test('Error message present', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('error');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fibonacci - Invalid (exceeds limit)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fibonacci\": 101}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prime Numbers",
+      "item": [
+        {
+          "name": "Prime - Valid (1-10)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"prime\": [1,2,3,4,5,6,7,8,9,10]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Correct primes returned', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.deep.equal([2, 3, 5, 7]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prime - Valid (large numbers)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"prime\": [97, 98, 99, 100, 101]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Correct large primes returned', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.deep.equal([97, 101]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prime - Invalid (empty array)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"prime\": []}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prime - Invalid (contains negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"prime\": [-1,2,3]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LCM",
+      "item": [
+        {
+          "name": "LCM - Valid (4,6,8)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"lcm\": [4,6,8]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Correct LCM returned', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.equal(24);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LCM - Valid (12,18)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"lcm\": [12,18]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('LCM is 36', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.equal(36);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LCM - Invalid (empty array)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"lcm\": []}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "LCM - Invalid (contains zero)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"lcm\": [0,2,3]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "HCF",
+      "item": [
+        {
+          "name": "HCF - Valid (12,18,24)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"hcf\": [12,18,24]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Correct HCF returned', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.equal(6);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "HCF - Valid (100,50,25)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"hcf\": [100,50,25]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('HCF is 25', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.data).to.equal(25);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "HCF - Invalid (empty array)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"hcf\": []}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "HCF - Invalid (contains negative)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"hcf\": [-5,10,15]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "AI",
+      "item": [
+        {
+          "name": "AI - Valid (Capital question)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ai\": \"What is the capital of France?\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains data field', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "});",
+                  "",
+                  "pm.test('Data is a string', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(typeof jsonData.data).to.equal('string');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AI - Valid (Math question)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ai\": \"What is 2 plus 2?\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('is_success is true', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.is_success).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AI - Valid (Yes/No question)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ai\": \"Is Python a programming language?\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "AI - Invalid (empty string)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ai\": \"\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Error Cases",
+      "item": [
+        {
+          "name": "Error - Multiple keys",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fibonacci\": 5, \"prime\": [1,2,3]}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('is_success is false', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.is_success).to.equal(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error - No keys",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error - Invalid operation key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"invalid\": 5}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error - Invalid JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{malformed json}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bfhl",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bfhl"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error - Unknown endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/unknown",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "unknown"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://bajaj-finserv-one-pi.vercel.app",
+      "type": "string"
+    }
+  ]
+}
